@@ -1,0 +1,137 @@
+/* Builders Challenge: styles (moved out of index.html) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+html { scroll-padding-top: 84px; }
+.hero-bg { background: linear-gradient(180deg, #0b1250 0%, #16228a 100%); }
+.hero-title {
+  -webkit-text-stroke: 6px #0a1560;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #2f5bff, 8px 8px 0 #1b2a8a;
+}
+.code-badge {
+  background: #3fd0ff;
+  color: #1b2ab0;
+  border: 3px solid #8fe6ff;
+  transform: rotate(8deg);
+  box-shadow: 4px 4px 0 #1b2a8a;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.hero-pill { box-shadow: 0 0 0 3px #3a6bff; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.85); }
+}
+@keyframes pixel-blink {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.12; }
+}
+@keyframes float-zz {
+  0%, 100% { transform: translateY(0px); opacity: 1; }
+  50% { transform: translateY(-6px); opacity: 0.65; }
+}
+.star-twinkle { animation: twinkle 3s steps(2, end) infinite; }
+.pixel-star-blink { animation: pixel-blink 2.4s steps(2, end) infinite; }
+.zz-float { animation: float-zz 2.8s steps(3, end) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .star-twinkle, .pixel-star-blink, .zz-float { animation: none !important; }
+}
+
+.pixel-ground {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, #2b22b8 46px 50px),
+    repeating-linear-gradient(0deg, transparent 0 28px, #2b22b8 28px 30px),
+    #4a40e6;
+  border-top: 6px solid #7a70ff;
+  box-shadow: inset 0 -14px 0 #3329c4;
+}
+.pixel-hill-l {
+  clip-path: polygon(0 35%, 10% 35%, 10% 20%, 22% 20%, 22% 0, 40% 0, 40% 25%, 60% 25%, 60% 55%, 100% 55%, 100% 100%, 0 100%);
+}
+.pixel-hill-r {
+  clip-path: polygon(0 55%, 40% 55%, 40% 25%, 60% 25%, 60% 0, 78% 0, 78% 20%, 90% 20%, 90% 35%, 100% 35%, 100% 100%, 0 100%);
+}
+.lamp-cone {
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(#ffd24a, #ffd24a) top / 100% 36% no-repeat,
+    radial-gradient(circle, #ffd24a 1.6px, transparent 2.1px) 0 0 / 7px 7px;
+}
+.shop-awning {
+  background: repeating-linear-gradient(90deg, #3fd0ff 0 24px, #6a5be0 24px 48px);
+  border-bottom: 8px solid #2b3ad0;
+}
+.shop-blinds {
+  background: repeating-linear-gradient(90deg, #ffd24a 0 7px, #7a3ad6 7px 10px);
+}
+.sc-lamp { left: 2%; bottom: 60px; width: 340px; height: 320px; }
+.sc-lamp-pole { left: 34px; bottom: 0; width: 14px; height: 285px; background: #7a4cd6; }
+.sc-lamp-arm { left: 34px; top: 14px; width: 70px; height: 54px; border-top: 14px solid #7a4cd6; border-left: 14px solid #7a4cd6; border-top-left-radius: 40px; }
+.sc-lamp-head { left: 96px; top: 22px; width: 58px; height: 16px; background: #7a4cd6; }
+.sc-lamp-bulb { left: 104px; top: 38px; width: 42px; height: 8px; background: #ffd24a; }
+.sc-lamp-cone { left: 62px; top: 46px; width: 186px; height: 160px; }
+.sc-bench { left: 58px; bottom: 0; width: 280px; height: 132px; }
+.sc-bench-plank { left: 0; width: 100%; height: 16px; background: #c8693a; border-top: 4px solid #e58a4a; border-bottom: 4px solid #7a3a24; }
+.sc-bench-seat { left: -10px; top: 76px; width: 300px; height: 16px; background: #c8693a; border-top: 4px solid #e58a4a; border-bottom: 4px solid #7a3a24; }
+.sc-bench-leg { top: 82px; width: 14px; height: 50px; background: #8a3d2a; }
+.sc-cat { left: 88px; bottom: 52px; width: 156px; image-rendering: pixelated; }
+.sc-zz { left: 236px; bottom: 184px; }
+.sc-shop { right: 2%; bottom: 60px; width: 286px; height: 340px; }
+.sc-shop-sign { top: 0; left: 6px; right: 6px; height: 34px; }
+.sc-shop-trim { top: 44px; left: -4px; right: -4px; height: 10px; background: #d98ae0; }
+.sc-shop-awning { top: 54px; left: -12px; right: -12px; height: 54px; }
+.sc-shop-body { top: 108px; left: 0; right: 0; height: 232px; background: #2a2fb0; border: 4px solid #7a4cd6; }
+.sc-shop-win { left: 12px; top: 18px; width: 180px; height: 108px; border: 4px solid #d98ae0; }
+.sc-shop-blind { width: 26px; height: 90px; }
+.sc-shop-door { left: 208px; top: 18px; width: 54px; height: 146px; background: #3a2fb8; border: 4px solid #7a4cd6; }
+.sc-shop-knob { right: 8px; top: 66px; width: 6px; height: 12px; background: #ffd24a; }
+.sc-shop-pan { top: 136px; width: 38px; height: 34px; background: #3a3fc8; border: 3px solid #5a5ff0; }
+/* Pixel animations: every motion uses steps() so it feels like 8-bit frames. */
+#pxBoot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0a0f3a;text-align:center;cursor:pointer;transition:opacity .3s steps(3)}
+#pxBoot.out{opacity:0;pointer-events:none}
+#pxBoot h2{font:400 clamp(20px,5vw,40px)/1.4 "Press Start 2P",monospace;color:#cfe9ff;text-shadow:4px 4px 0 #2f5bff}
+#pxBoot p{margin-top:28px;font:400 12px "Press Start 2P",monospace;color:#ffd24a;animation:pxBlink 1s steps(2) infinite}
+#pxBoot i{display:block;width:min(260px,70vw);height:14px;margin:26px auto 0;border:3px solid #3fd0ff;padding:2px}
+#pxBoot i::after{content:"";display:block;height:100%;background:#3fd0ff;animation:pxLoad 2s steps(10) forwards}
+@keyframes pxLoad{from{width:0}to{width:100%}}
+@keyframes pxBlink{50%{opacity:0}}
+#pxProgress{position:fixed;top:0;left:0;right:0;height:5px;z-index:60;background:#ffd24a;transform:scaleX(0);transform-origin:0 50%;box-shadow:0 2px 0 #1b2a8a;pointer-events:none}
+#pxTop{position:fixed;right:16px;bottom:16px;z-index:55;width:46px;height:46px;font:400 14px "Press Start 2P",monospace;background:#3fd0ff;color:#001F29;border:3px solid #cfe9ff;box-shadow:4px 4px 0 #2f5bff;cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s steps(3),transform .2s steps(3)}
+#pxTop.on{opacity:1;transform:none;pointer-events:auto}
+#pxTop:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2f5bff}
+#pxToast{position:fixed;left:50%;bottom:24px;z-index:90;translate:-50% 0;padding:10px 16px;font:400 11px "Press Start 2P",monospace;background:#141c6e;color:#cfe9ff;border:3px solid #ffd24a;box-shadow:4px 4px 0 #070b2a;opacity:0;pointer-events:none;transition:opacity .2s steps(3)}
+#pxToast.on{opacity:1}
+button:active{translate:2px 2px}
+.px-in{animation:pxIn .4s steps(4) both}
+@keyframes pxIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.px-view-in{animation:pxView .45s steps(5) both}
+@keyframes pxView{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.sc-cat{cursor:pointer;transition:transform .15s steps(2)}
+.sc-cat:hover{transform:translateY(-3px)}
+.sc-cat.jump{animation:pxJump .5s steps(5)}
+@keyframes pxJump{40%{transform:translateY(-22px)}}
+.px-heart{position:fixed;z-index:70;pointer-events:none;color:#ff7aa8;font:400 16px "Press Start 2P",monospace;animation:pxHeart 1.1s steps(8) forwards}
+@keyframes pxHeart{to{transform:translateY(-70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#pxBoot,#pxBoot *,.px-in,.px-view-in,.sc-cat,.px-heart{animation:none!important;transition:none!important}}
+#root{display:contents}
+.px-cut{clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+
+/* Nav hover: pixel fill sweeps up, link lifts with a hard shadow */
+.nav-link,.mobile-nav-link{position:relative;overflow:hidden;z-index:0;transition:color .15s steps(3),transform .15s steps(3),box-shadow .15s steps(3)}
+.nav-link::before,.mobile-nav-link::before{content:"";position:absolute;inset:0;z-index:-1;background:#3fd0ff;transform:translateY(101%);transition:transform .2s steps(4)}
+.nav-link:hover,.nav-link:focus-visible,.mobile-nav-link:hover{color:#001F29;transform:translateY(-2px);box-shadow:3px 3px 0 #2f5bff}
+.nav-link:hover::before,.nav-link:focus-visible::before,.mobile-nav-link:hover::before{transform:none}
+.nav-link:active,.mobile-nav-link:active{transform:translateY(0);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.nav-link,.mobile-nav-link,.nav-link::before,.mobile-nav-link::before{transition:none!important}}

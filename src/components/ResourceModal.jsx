@@ -5,8 +5,8 @@ import {useApp} from '../context';
 export default function ResourceModal() {
   const {openPortal,goTo,openResource,view,menu,setMenu,track,setTrack,url,copied,copyLink,emailCopied,copyEmail,resource,closeModal} = useApp();
   return (
-    <div id="resourceModal" className={`fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-surface/80 backdrop-blur-xs ${resource?'':'hidden'}`} role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle" onClick={(e)=>{if(e.target===e.currentTarget)closeModal()}}>
-      <div id="resourceModalBox" className="w-full max-w-[640px] bg-surface-container border-[3px] border-primary shadow-[8px_8px_0_#070b2a] p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg max-h-[90vh] overflow-y-auto">
+    <div id="resourceModal" className={`fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-surface/90 ${resource?'':'hidden'}`} role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle" onClick={(e)=>{if(e.target===e.currentTarget)closeModal()}}>
+      <div id="resourceModalBox" className="w-full max-w-[640px] bg-surface-container border-[3px] border-primary shadow-[8px_8px_0_#070b2a] p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg max-h-[90dvh] overflow-y-auto overscroll-contain">
         <div className="flex items-start justify-between gap-gutter-md border-b-[3px] border-outline-subtle pb-gutter-md">
           <div>
             <span className="font-label text-label-sm text-gold block mb-1 uppercase">

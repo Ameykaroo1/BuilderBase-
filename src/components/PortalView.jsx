@@ -5,10 +5,10 @@ import {useApp} from '../context';
 export default function PortalView() {
   const {openPortal,goTo,openResource,view,menu,setMenu,track,setTrack,url,copied,copyLink,emailCopied,copyEmail,resource,closeModal} = useApp();
   return (
-    <main id="portalView" className={`flex-1 bg-surface ${view==='portal'?'':'hidden'}`}>
-      <section className="hero-bg border-b-[3px] border-outline py-10">
+    <main id="portalView" className={`flex-1 bg-surface min-w-0 ${view==='portal'?'':'hidden'}`}>
+      <section className="hero-bg border-b-[3px] border-outline py-8 sm:py-10">
         <div className="max-w-[1100px] mx-auto px-page-margin">
-          <button id="backHomeBtn" type="button" className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-gold mb-6 cursor-pointer">
+          <button id="backHomeBtn" type="button" onClick={()=>goTo("home")} className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-gold mb-6 cursor-pointer">
             <span aria-hidden="true">
               ←
             </span>
@@ -34,16 +34,16 @@ export default function PortalView() {
           </div>
         </div>
       </section>
-      <section className="py-12">
-        <div className="max-w-[1100px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-            <div className="bg-surface-container border-[3px] border-primary p-gutter-lg sm:p-gutter-xl shadow-[6px_6px_0_#070b2a] flex flex-col gap-gutter-lg">
-              <div className="flex items-start justify-between gap-gutter-md border-b-[3px] border-outline-subtle pb-gutter-md">
+      <section className="py-8 sm:py-12">
+        <div className="max-w-[1100px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+          <div className="lg:col-span-7 min-w-0 flex flex-col gap-gutter-lg">
+            <div className="bg-surface-container border-[3px] border-primary p-gutter-md sm:p-gutter-xl shadow-[4px_4px_0_#070b2a] sm:shadow-[6px_6px_0_#070b2a] flex flex-col gap-gutter-lg">
+              <div className="flex flex-wrap items-start justify-between gap-gutter-sm sm:gap-gutter-md border-b-[3px] border-outline-subtle pb-gutter-md">
                 <div>
                   <span className="font-label text-label-sm text-gold uppercase block mb-1">
                     STEP 1 · CONTINUE TO LOOPHOUSE
                   </span>
-                  <h2 className="font-headline text-headline-md text-on-secondary">
+                  <h2 className="font-headline text-title-lg sm:text-headline-md text-on-secondary">
                     Register externally on Loophouse
                   </h2>
                 </div>
@@ -55,7 +55,7 @@ export default function PortalView() {
                 <label htmlFor="portalTrackSelect" className="font-title text-title-md text-on-secondary">
                   Selected challenge track
                 </label>
-                <select id="portalTrackSelect" className="w-full bg-surface-container-low border-[3px] border-outline-subtle text-on-secondary font-body text-body-md px-3.5 py-2.5 focus:border-primary focus:outline-none" value={track.title} onChange={(e)=>setTrack(e.target.value)}>
+                <select id="portalTrackSelect" className="w-full min-w-0 text-[16px] sm:text-body-md bg-surface-container-low border-[3px] border-outline-subtle text-on-secondary font-body text-body-md px-3 py-3 sm:px-3.5 sm:py-2.5 focus:border-primary focus:outline-none" value={track.title} onChange={(e)=>setTrack(e.target.value)}>
                   {TRACKS.map((t,i)=>(<option key={t.id} value={t.title}>{String(i+1).padStart(2,'0')}. {t.title} ({t.cat==='crypto'?'Crypto & Security':'Apps & Impact'})</option>))}
                 </select>
                 <p id="portalTrackDesc" className="font-body text-body-md text-on-surface-muted">
@@ -69,22 +69,22 @@ export default function PortalView() {
                 <span className="font-label text-label-sm text-on-surface-subtle uppercase">
                   LOOPHOUSE REDIRECT URL
                 </span>
-                <code id="portalRedirectUrlCode" className="font-body text-body-md text-primary break-all">
+                <code id="portalRedirectUrlCode" className="font-body text-label-sm sm:text-body-md text-primary break-all">
                   {url}
                 </code>
               </div>
-              <div className="flex flex-wrap items-center gap-gutter-md">
-                <a id="portalRedirectLink" href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-gutter-sm font-label bg-primary text-on-primary border-[3px] border-ice px-6 py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] whitespace-nowrap shrink-0">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-gutter-sm sm:gap-gutter-md">
+                <a id="portalRedirectLink" href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-gutter-sm font-label bg-primary text-on-primary border-[3px] border-ice px-6 py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] w-full sm:w-auto text-center">
                   <span className="text-label-lg uppercase">
                     Continue to Loophouse ↗
                   </span>
                 </a>
-                <button id="portalCopyLinkBtn" type="button" className="px-5 py-3 font-label text-label-md uppercase bg-surface-container-low text-on-surface border-[3px] border-outline-subtle hover:border-primary cursor-pointer whitespace-nowrap shrink-0" onClick={copyLink}>
+                <button id="portalCopyLinkBtn" type="button" className="px-5 py-3 font-label text-label-md uppercase bg-surface-container-low text-on-surface border-[3px] border-outline-subtle hover:border-primary cursor-pointer w-full sm:w-auto" onClick={copyLink}>
                   {copied ? 'Link copied!' : 'Copy Loophouse link'}
                 </button>
               </div>
             </div>
-            <div className="bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col gap-gutter-xs">
+            <div className="fx-card p-gutter-lg flex flex-col gap-gutter-xs">
               <span className="font-label text-label-sm text-gold uppercase">
                 INDIVIDUAL PARTICIPATION
               </span>
@@ -96,7 +96,7 @@ export default function PortalView() {
               </p>
             </div>
           </div>
-          <aside className="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <aside className="lg:col-span-5 min-w-0 flex flex-col gap-gutter-lg">
             <div className="bg-surface-container-low border-[3px] border-outline p-gutter-lg shadow-[6px_6px_0_#070b2a] flex flex-col gap-gutter-md">
               <div className="border-b-2 border-outline-subtle pb-gutter-sm">
                 <span className="font-label text-label-sm text-primary uppercase block mb-1">
@@ -153,7 +153,7 @@ export default function PortalView() {
                 </li>
               </ol>
             </div>
-            <div className="bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col gap-gutter-sm">
+            <div className="fx-card p-gutter-lg flex flex-col gap-gutter-sm">
               <h3 className="font-title text-title-md text-on-secondary">
                 Need help registering?
               </h3>

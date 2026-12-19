@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
           <div>
             <a href="#home" className="font-headline text-title-lg text-on-secondary hover:text-primary transition-colors" onClick={(e)=>{e.preventDefault();goTo("home")}}>
-              Builders Challenge
+              <span className="inline-flex items-center gap-gutter-sm"><img src="/assets/logo.png" alt="" width="38" height="30" className="w-[38px] h-auto" loading="lazy" decoding="async" />Builders Challenge</span>
             </a>
             <p className="font-body text-body-md text-on-surface-muted mt-2 max-w-[300px]">
               {" An individual cryptography & blockchain innovation challenge presented by RBU × Blockchain. "}

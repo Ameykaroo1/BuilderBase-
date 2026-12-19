@@ -3,6 +3,8 @@ import { Ctx } from './context';
 import { TRACKS, RESOURCES, LOOPHOUSE_REGISTRATION_URL } from './data';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Ticker from './components/Ticker';
+import { snow } from './snow';
 import About from './components/About';
 import Tracks from './components/Tracks';
 import Timeline from './components/Timeline';
@@ -17,6 +19,7 @@ import ResourceModal from './components/ResourceModal';
 export default function App() {
   const [view, setView] = useState('home');
   const [menu, setMenu] = useState(false);
+  useEffect(() => { snow.start(); }, []);
   const [trackTitle, setTrackTitle] = useState(TRACKS[0].title);
   const [resKey, setResKey] = useState(null);
   const [pending, setPending] = useState(null);
@@ -30,7 +33,7 @@ export default function App() {
   const api = {
     view, menu, setMenu, track, url, copied, emailCopied, resource: resKey ? RESOURCES[resKey] : null,
     setTrack: setTrackTitle,
-    openPortal: (title) => { setTrackTitle(title || TRACKS[0].title); setView('portal'); setMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+    openPortal: (title) => { setTrackTitle(title || TRACKS[0].title); setView('portal'); setMenu(false); window.scrollTo({ top: 0, behavior: 'instant' }); },
     goTo: (id) => { setMenu(false); setView('home'); setPending(id || 'home'); },
     openResource: setResKey,
     closeModal: () => setResKey(null),
@@ -57,7 +60,7 @@ export default function App() {
     <Ctx.Provider value={api}>
       <Header />
       <main id="homeView" className={`flex-1 ${view === 'home' ? '' : 'hidden'}`}>
-        <Hero /><About /><Tracks /><Timeline /><Prizes /><Resources /><Faq /><Contact />
+        <Hero /><Ticker /><About /><Tracks /><Timeline /><Prizes /><Resources /><Faq /><Contact />
       </main>
       <PortalView />
       <Footer />

@@ -7,14 +7,15 @@ export default function About() {
   return (
     <section id="about" className="py-section border-t-[3px] border-surface-container-high">
       <div className="max-w-[1100px] mx-auto px-page-margin">
-        <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-3 text-balance">
+        <span className="eyebrow" data-reveal>01 / ABOUT</span>
+            <h2 data-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-3 text-balance">
           What is Builders Challenge?
         </h2>
         <p className="font-body text-body-lg text-on-surface-muted max-w-[620px] mb-9 text-pretty">
           {" An individual student innovation challenge by RBU × Blockchain. Pick a problem, apply cryptography or blockchain to it, and present your solo working solution to a panel of judges. "}
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article className="h-full bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col gap-gutter-sm">
+        <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article className="h-full fx-card p-gutter-lg flex flex-col gap-gutter-sm" data-n="01">
             <header className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-sm text-primary">
                 01 · PHASE
@@ -27,7 +28,7 @@ export default function About() {
               Start with a real problem in privacy, security, or trust, and plan your individual solution.
             </p>
           </article>
-          <article className="h-full bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col gap-gutter-sm">
+          <article className="h-full fx-card p-gutter-lg flex flex-col gap-gutter-sm" data-n="02">
             <header className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-sm text-primary">
                 02 · PHASE
@@ -40,7 +41,7 @@ export default function About() {
               Ship a working solo prototype: smart contracts, zero-knowledge proofs, secure apps, or developer tooling.
             </p>
           </article>
-          <article className="h-full bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col gap-gutter-sm">
+          <article className="h-full fx-card p-gutter-lg flex flex-col gap-gutter-sm" data-n="03">
             <header className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-sm text-primary">
                 03 · PHASE

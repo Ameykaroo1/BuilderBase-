@@ -19,14 +19,14 @@ export default function Contact() {
               {" Have a question about tracks, eligibility, or your Loophouse registration? Reach the organizers directly or join the builder Discord. "}
             </p>
           </div>
-          <button type="button" className="inline-flex items-center justify-center gap-gutter-sm font-label bg-primary text-on-primary border-[3px] border-ice px-6 py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto" onClick={()=>openPortal()}>
+          <button type="button" className="inline-flex items-center justify-center gap-gutter-sm font-label bg-primary text-on-primary border-[3px] border-ice px-6 py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] cursor-pointer w-full md:w-auto text-center" onClick={()=>openPortal()}>
             <span className="text-label-lg uppercase">
               Go to Loophouse Portal ↗
             </span>
           </button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <div className="bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col justify-between gap-gutter-md">
+        <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div className="fx-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div>
               <span className="font-label text-label-sm text-primary uppercase block mb-1">
                 ORGANIZER EMAIL
@@ -47,7 +47,7 @@ export default function Contact() {
               </a>
             </div>
           </div>
-          <div className="bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col justify-between gap-gutter-md">
+          <div className="fx-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div>
               <span className="font-label text-label-sm text-primary uppercase block mb-1">
                 BUILDER COMMUNITY
@@ -65,7 +65,7 @@ export default function Contact() {
               </a>
             </div>
           </div>
-          <div className="bg-surface-container border-[3px] border-outline-subtle p-gutter-lg shadow-[5px_5px_0_#070b2a] flex flex-col justify-between gap-gutter-md">
+          <div className="fx-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div>
               <span className="font-label text-label-sm text-primary uppercase block mb-1">
                 FOLLOW UPDATES

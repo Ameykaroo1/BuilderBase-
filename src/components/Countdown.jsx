@@ -13,12 +13,12 @@ export default function Countdown() {
   return (
     <div className="mb-gutter-xl" role="timer" aria-label={`${parts[0][1]} days left until the challenge starts`}>
       <p className="font-label text-label-md text-primary mb-gutter-sm">Challenge starts in</p>
-      <div className="flex flex-wrap gap-gutter-md">
+      <div className="grid grid-cols-4 gap-gutter-sm sm:gap-gutter-md max-w-[460px]">
         {parts.map(([label, v]) => (
-          <div key={label} className="px-cut p-[3px] bg-primary min-w-[84px]">
-            <div className="px-cut bg-surface-container-low py-gutter-md text-center">
-              <b className="block font-display text-[26px] sm:text-[32px] text-on-secondary tabular-nums">{pad(v)}</b>
-              <span className="font-label text-label-sm text-on-surface-muted">{label}</span>
+          <div key={label} className="px-cut p-[3px] bg-primary min-w-0">
+            <div className="px-cut bg-surface-container-low py-gutter-sm sm:py-gutter-md text-center">
+              <b className="block font-display text-[18px] min-[380px]:text-[22px] sm:text-[32px] text-on-secondary tabular-nums">{pad(v)}</b>
+              <span className="font-label text-[11px] sm:text-label-sm text-on-surface-muted">{label}</span>
             </div>
           </div>
         ))}

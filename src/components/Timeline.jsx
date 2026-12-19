@@ -11,10 +11,11 @@ export default function Timeline() {
   return (
     <section id="timeline" className="py-section border-t-[3px] border-surface-container-high">
       <div className="max-w-[1100px] mx-auto px-page-margin">
-        <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-3 text-balance">Timeline</h2>
+        <span className="eyebrow" data-reveal>03 / TIMELINE</span>
+            <h2 data-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-3 text-balance">Timeline</h2>
         <p className="font-body text-body-lg text-on-surface-muted max-w-[620px] mb-8 text-pretty">Follow every stage of the challenge. Dates marked "to be announced" will appear here as soon as they are fixed.</p>
         <Countdown />
-        <ol className="list-none m-0 p-0 border-l-4 border-outline ml-2.5 flex flex-col gap-gutter-xl">
+        <ol data-stagger className="list-none m-0 p-0 border-l-4 border-outline ml-2.5 flex flex-col gap-gutter-xl">
           {TIMELINE.map((s, i) => {
             const t = at(s);
             const done = t !== null && t <= now;

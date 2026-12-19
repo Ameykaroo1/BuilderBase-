@@ -21,7 +21,8 @@ export default function Tracks() {
       <div className="max-w-[1100px] mx-auto px-page-margin">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-gutter-md mb-8">
           <div>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-3 text-balance">Challenge tracks</h2>
+            <span className="eyebrow" data-reveal>02 / TRACKS</span>
+            <h2 data-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-3 text-balance">Challenge tracks</h2>
             <p className="font-body text-body-lg text-on-surface-muted max-w-[620px] text-pretty">Pick a track to see what you could build. Choose it when you register on Loophouse.</p>
           </div>
           <div className="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Filter tracks">
@@ -34,8 +35,8 @@ export default function Tracks() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-[1fr_380px] gap-gutter-xl items-start">
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md" role="listbox" aria-label="Tracks">
+        <div data-reveal className="grid lg:grid-cols-[1fr_380px] gap-gutter-xl items-start">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm sm:gap-gutter-md" role="listbox" aria-label="Tracks">
             {list.map((t, i) => {
               const on = t.id === cur.id;
               return (
@@ -72,7 +73,7 @@ export default function Tracks() {
                 </ul>
               </div>
               <button type="button" onClick={() => openPortal(cur.title)}
-                className="inline-flex items-center justify-center gap-gutter-sm font-label bg-primary text-on-primary border-[3px] border-ice px-6 py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] cursor-pointer">
+                className="inline-flex items-center justify-center gap-gutter-sm font-label bg-primary text-on-primary border-[3px] border-ice px-4 sm:px-6 py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] cursor-pointer text-center">
                 <span className="text-label-lg uppercase">Register for this track ↗</span>
               </button>
             </div>

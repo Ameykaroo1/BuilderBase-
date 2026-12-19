@@ -7,10 +7,11 @@ export default function Faq() {
   return (
     <section id="faq" className="py-section border-t-[3px] border-surface-container-high">
       <div className="max-w-[1100px] mx-auto px-page-margin">
-        <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-8 text-balance">
+        <span className="eyebrow" data-reveal>06 / FAQ</span>
+            <h2 data-reveal className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-secondary mb-8 text-balance">
           Questions
         </h2>
-        <div className="flex flex-col gap-gutter-md">
+        <div data-stagger className="flex flex-col gap-gutter-md">
           <details className="bg-surface-container border-[3px] border-outline-subtle group">
             <summary className="flex items-center justify-between gap-gutter-md cursor-pointer px-gutter-lg py-gutter-md list-none text-on-secondary hover:bg-surface-container-high">
               <span className="font-title text-title-md">

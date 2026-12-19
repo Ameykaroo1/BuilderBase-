@@ -1,90 +1,115 @@
-import {TRACKS} from '../data';
-import Starfield from './Starfield';
-import {useApp} from '../context';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useApp } from '../context';
+
+const LINKS = [
+  { id: 'home', label: 'Home' }, { id: 'about', label: 'About' }, { id: 'tracks', label: 'Tracks' },
+  { id: 'timeline', label: 'Timeline' }, { id: 'prizes', label: 'Prizes' }, { id: 'resources', label: 'Resources' },
+  { id: 'faq', label: 'FAQ' }, { id: 'contact', label: 'Contact' },
+];
+
+// little flakes that fall off the Register button while it is hovered (positions are fixed so it stays tidy)
+const REG_FLAKES = [
+  { l: '8%', s: 3, d: '0s', t: '1.3s', x: '-3px' }, { l: '22%', s: 4, d: '.5s', t: '1.6s', x: '4px' },
+  { l: '36%', s: 3, d: '.2s', t: '1.2s', x: '-2px' }, { l: '50%', s: 4, d: '.8s', t: '1.5s', x: '3px' },
+  { l: '64%', s: 3, d: '.35s', t: '1.35s', x: '-4px' }, { l: '78%', s: 4, d: '.1s', t: '1.55s', x: '2px' },
+  { l: '91%', s: 3, d: '.65s', t: '1.25s', x: '-3px' },
+];
+
 
 export default function Header() {
-  const {openPortal,goTo,openResource,view,menu,setMenu,track,setTrack,url,copied,copyLink,emailCopied,copyEmail,resource,closeModal} = useApp();
+  const { openPortal, goTo, view, menu, setMenu } = useApp();
+  const [active, setActive] = useState('home');
+  const [hover, setHover] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const wrapRef = useRef(null);
+
+  const inPortal = view === 'portal';
+  const lit = inPortal ? null : (hover || active);
+
+  // compact bar after the first bit of scrolling
+  useEffect(() => {
+    let tick = false;
+    const on = () => { if (tick) return; tick = true; requestAnimationFrame(() => { setScrolled(scrollY > 24); tick = false; }); };
+    on(); addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
+
+  // scroll-spy: the section crossing a thin band at the middle of the screen is "active"
+  useEffect(() => {
+    if (inPortal || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-42% 0px -53% 0px' });
+    LINKS.forEach((l) => { const el = document.getElementById(l.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [inPortal]);
+
+  // slide the highlight under the lit link (measured here, moved by CSS transform)
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current; if (!wrap) return;
+    const place = () => {
+      const a = lit && wrap.querySelector('[data-id="' + lit + '"]');
+      if (!a || !a.offsetWidth) { wrap.style.setProperty('--o', '0'); return; }
+      wrap.style.setProperty('--x', a.offsetLeft + 'px'); wrap.style.setProperty('--w', a.offsetWidth + 'px'); wrap.style.setProperty('--o', '1');
+    };
+    place(); addEventListener('resize', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    return () => removeEventListener('resize', place);
+  }, [lit]);
+
+  const go = (e, id) => { e.preventDefault(); setMenu(false); goTo(id); };
+
   return (
-    <header className="sticky top-0 z-30 bg-surface-container-low border-b-[3px] border-outline">
-      <div className="max-w-[1100px] mx-auto px-page-margin py-gutter-sm min-h-[68px] flex items-center justify-between gap-gutter-md">
-        <div className="flex items-center gap-gutter-md min-w-0">
-          <a href="#home" className="flex items-center gap-gutter-sm no-underline font-headline text-title-lg text-on-secondary leading-none whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-2" onClick={(e)=>{e.preventDefault();goTo("home")}}>
-            <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#3fd0ff" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
-              <path d="M16 3l7 4v7l-7 4-7-4V7zM9 14l-6 3.5v7L9 28l7-3.5M23 14l6 3.5v7L23 28l-7-3.5M9 14l7 4 7-4M16 18v6" />
-            </svg>
-            <span>
-              Builders
-              <br />
-              Challenge
-            </span>
+    <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="nav-shell bg-surface-container-low border-[3px] border-outline">
+        <div className="nav-row px-3 sm:px-4 flex items-center justify-between gap-gutter-sm">
+          <a href="#home" className="flex items-center gap-gutter-sm no-underline font-headline text-[16px] sm:text-title-lg text-on-secondary leading-none whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-2" onClick={(e) => go(e, 'home')}>
+            <img src="/assets/logo.png" alt="" width="46" height="37" className="logo-mark shrink-0 w-[34px] sm:w-[42px] h-auto" decoding="async" />
+            <span>Builders<br />Challenge</span>
           </a>
-          <nav aria-label="Main" className="hidden lg:flex items-center gap-gutter-xs pl-gutter-md border-l-[3px] border-outline">
-            <a href="#home" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 bg-primary text-on-primary border-primary" onClick={(e)=>{e.preventDefault();goTo("home")}}>
-              Home
-            </a>
-            <a href="#about" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("about")}}>
-              About
-            </a>
-            <a href="#tracks" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("tracks")}}>
-              Tracks
-            </a>
-            <a href="#timeline" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("timeline")}}>
-              Timeline
-            </a>
-            <a href="#prizes" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("prizes")}}>
-              Prizes
-            </a>
-            <a href="#resources" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("resources")}}>
-              Resources
-            </a>
-            <a href="#faq" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("faq")}}>
-              FAQ
-            </a>
-            <a href="#contact" className="nav-link px-2.5 py-1.5 font-label text-label-md uppercase whitespace-nowrap shrink-0 border-2 text-on-surface border-transparent hover:border-outline" onClick={(e)=>{e.preventDefault();goTo("contact")}}>
-              Contact
-            </a>
+
+          <nav aria-label="Main" className="hidden xl:block">
+            <div className="nl-wrap" ref={wrapRef} onMouseLeave={() => setHover(null)}>
+              <span className="nl-ind" aria-hidden="true" />
+              {LINKS.map((l) => (
+                <a key={l.id} data-id={l.id} href={'#' + l.id} aria-current={!inPortal && active === l.id ? 'true' : undefined}
+                  className={`nl px-2.5 py-2 font-label text-label-md uppercase whitespace-nowrap ${lit === l.id ? 'is-lit' : ''}`}
+                  onMouseEnter={() => setHover(l.id)} onFocus={() => setHover(l.id)} onBlur={() => setHover(null)} onClick={(e) => go(e, l.id)}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </nav>
-        </div>
-        <div className="flex items-center gap-gutter-sm shrink-0">
-          <button id="headerPortalBtn" type="button" className={`inline-flex items-center justify-center gap-gutter-sm font-label border-[3px] border-ice px-4 py-2.5 sm:px-5 sm:py-3 shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold whitespace-nowrap shrink-0 cursor-pointer ${view==='portal'?'bg-gold text-on-gold':'bg-primary text-on-primary'}`} onClick={()=>openPortal()}>
-            <span id="headerPortalBtnLabel" className="text-label-lg uppercase">
-              {view==='portal' ? 'Loophouse Portal' : 'Register now ↗'}
+
+          <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+            
+            <span className="reg-wrap">
+              <span className="reg-cap" aria-hidden="true" />
+              <button id="headerPortalBtn" type="button" className={`reg-btn inline-flex items-center justify-center font-label border-[3px] border-ice px-2.5 py-2 min-[400px]:px-4 min-[400px]:py-2.5 sm:px-5 sm:py-2.5 shadow-[3px_3px_0_#2f5bff] sm:shadow-[4px_4px_0_#2f5bff] transition-transform duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#2f5bff] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold whitespace-nowrap shrink-0 cursor-pointer ${inPortal ? 'bg-gold text-on-gold' : 'bg-primary text-on-primary'}`} onClick={() => openPortal()}>
+              <span id="headerPortalBtnLabel" className="text-[12px] min-[400px]:text-label-md sm:text-label-lg uppercase">
+                {inPortal ? 'Loophouse Portal' : 'Register now ↗'}
+              </span>
+            </button>
+              <span className="reg-flakes" aria-hidden="true">
+                {REG_FLAKES.map((f, i) => <i key={i} style={{ left: f.l, width: f.s, height: f.s, '--d': f.d, '--t': f.t, '--dx': f.x }} />)}
+              </span>
             </span>
-          </button>
-          <button id="mobileMenuToggle" type="button" aria-expanded={menu} aria-label="Toggle navigation menu" className="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-surface-container border-[3px] border-outline-subtle text-on-surface hover:border-primary cursor-pointer" onClick={()=>setMenu(!menu)}>
-            <span id="mobileMenuIcon" className="material-symbols-outlined text-title-lg" aria-hidden="true">
-              {menu ? 'close' : 'menu'}
-            </span>
-          </button>
+            <button id="mobileMenuToggle" type="button" aria-expanded={menu} aria-controls="mobileMenuDrawer" aria-label="Toggle navigation menu" className={`burger xl:hidden ${menu ? 'is-open' : ''}`} onClick={() => setMenu(!menu)}>
+              <i /><i /><i />
+            </button>
+          </div>
         </div>
-      </div>
-      <div id="mobileMenuDrawer" className={`lg:hidden bg-surface-container border-t-[3px] border-outline px-page-margin py-gutter-md ${menu?'':'hidden'}`}>
-        <nav aria-label="Mobile" className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs">
-          <a href="#home" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-primary text-on-primary border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("home")}}>
-            Home
-          </a>
-          <a href="#about" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("about")}}>
-            About
-          </a>
-          <a href="#tracks" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("tracks")}}>
-            Tracks
-          </a>
-          <a href="#timeline" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("timeline")}}>
-            Timeline
-          </a>
-          <a href="#prizes" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("prizes")}}>
-            Prizes
-          </a>
-          <a href="#resources" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("resources")}}>
-            Resources
-          </a>
-          <a href="#faq" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("faq")}}>
-            FAQ
-          </a>
-          <a href="#contact" className="mobile-nav-link px-3 py-2 font-label text-label-md uppercase text-center border-2 bg-surface-container-low text-on-surface border-outline-subtle hover:border-primary whitespace-nowrap" onClick={(e)=>{e.preventDefault();goTo("contact")}}>
-            Contact
-          </a>
-        </nav>
+
+        <div id="mobileMenuDrawer" className={`m-drawer xl:hidden ${menu ? 'open' : ''}`}>
+          <div className="m-drawer-in">
+            <nav aria-label="Mobile" className="flex flex-col px-3 sm:px-4 pb-gutter-sm">
+              {LINKS.map((l, i) => (
+                <a key={l.id} href={'#' + l.id} style={{ '--i': i }} className={`m-link ${!inPortal && active === l.id ? 'is-active' : ''}`} onClick={(e) => go(e, l.id)}>
+                  <span className="m-num">0{i + 1}</span><span className="m-txt">{l.label}</span><span className="m-go" aria-hidden="true">›</span>
+                </a>
+              ))}
+              
+            </nav>
+          </div>
+        </div>
       </div>
     </header>
   );
